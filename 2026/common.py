@@ -2,12 +2,15 @@ from abc import ABC, abstractmethod
 
 class Problem(ABC):
     def __init__(self, input_file: str):
-        self.input_file = input_file
-        self.input_data = self.read_input()
+        self.input_data = self.read_input(input_file)
 
-    def read_input(self):
-        with open(self.input_file, "r") as file:
+    def read_input(self, input_file: str):
+        with open(input_file, "r") as file:
             return [line.strip() for line in file.readlines()]
+
+    def read_grid(self, input_file: str):
+        with open(input_file, "r") as file:
+            return [list(line.strip()) for line in file.readlines()]
 
     @abstractmethod
     def part1(self):
